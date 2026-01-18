@@ -115,6 +115,48 @@ async function confirmReschedule() {
     }
 }
 
+// Delete Appointment
+async function deleteAppointment() {
+    if (!currentRescheduleAppointment) {
+        alert('No appointment selected');
+        return;
+    }
+
+    // Confirm deletion
+    const confirmDelete = confirm(`⚠️ Are you sure you want to DELETE this appointment?\n\nDoctor: ${currentRescheduleAppointment.doctor}\nPatient ID: ${currentRescheduleAppointment.patient}\nTime: ${currentRescheduleAppointment.currentTime}\n\n👉 This action cannot be undone!`);
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    const API = "http://127.0.0.1:5000/api";
+
+    try {
+        const response = await fetch(`${API}/appointments/cancel`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                appointment_id: currentRescheduleAppointment.id
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert(`✅ Appointment deleted successfully!`);
+            closeRescheduleModal();
+            if (typeof closeOptimizationModal === 'function') closeOptimizationModal();
+            if (typeof loadAllData === 'function') await loadAllData();
+        } else {
+            document.getElementById('rescheduleResult').innerHTML =
+                `<div class="alert alert-error">${result.message}</div>`;
+        }
+    } catch (error) {
+        document.getElementById('rescheduleResult').innerHTML =
+            `<div class="alert alert-error">Error: ${error.message}</div>`;
+    }
+}
+
 // Close Reschedule Modal
 function closeRescheduleModal() {
     document.getElementById('rescheduleModal').classList.remove('active');
@@ -166,7 +208,7 @@ async function addNewDoctor() {
         const result = await response.json();
 
         document.getElementById('doctorResult').innerHTML =
-            `<div class="alert ${result.success ? 'alert-success' : 'alert-error'}">${result.message}</div>`;
+            `<div class=\"alert ${result.success ? 'alert-success' : 'alert-error'}\">${result.message}</div>`;
 
         if (result.success) {
             setTimeout(() => {

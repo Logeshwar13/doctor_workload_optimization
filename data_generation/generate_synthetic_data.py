@@ -12,16 +12,17 @@ from sqlalchemy import create_engine
 
 # Database connection
 DB_CONFIG = {
-    'host': 'localhost',
+    'host': 'switchyard.proxy.rlwy.net',
+    'port': 34356,
     'user': 'root',
-    'password': 'Death_07',
-    'database': 'hospital_workload'
+    'password': 'tgDLzuLigMCkuEVqPndULQUQsrdntmYV',
+    'database': 'railway'
 }
 
 def create_connection():
     """Create database connection"""
     engine = create_engine(
-        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}/{DB_CONFIG['database']}"
+        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
     )
     return engine
 
@@ -29,7 +30,7 @@ def generate_appointments(num_days=90):
     """Generate synthetic appointment data for last 90 days"""
     
     engine = create_engine(
-        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}/{DB_CONFIG['database']}"
+        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
     )
     
     # Load doctors and patients
@@ -93,7 +94,7 @@ def generate_doctor_shifts(num_days=90):
     """Generate doctor shift assignments"""
     
     engine = create_engine(
-        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}/{DB_CONFIG['database']}"
+        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
     )
     
     doctors_df = pd.read_sql("SELECT * FROM doctors WHERE is_active = 1", engine)
@@ -131,7 +132,7 @@ def calculate_workload_logs():
     """Calculate and store workload metrics"""
     
     engine = create_engine(
-        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}/{DB_CONFIG['database']}"
+        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
     )
     
     query = """
@@ -174,7 +175,7 @@ def generate_additional_patients(num_patients=200):
     """Generate more patient records"""
     
     engine = create_engine(
-        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}/{DB_CONFIG['database']}"
+        f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
     )
     
     first_names = ['Raj', 'Priya', 'Amit', 'Sneha', 'Vikram', 'Anita', 'Suresh', 'Kavita', 'Ravi', 'Meera',

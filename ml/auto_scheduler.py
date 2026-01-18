@@ -18,10 +18,11 @@ warnings.filterwarnings("ignore")
 # ============================
 
 DB_CONFIG = {
-    "host": "localhost",
+    "host": "switchyard.proxy.rlwy.net",
+    "port": 34356,
     "user": "root",
-    "password": "Death_07",
-    "database": "hospital_workload",
+    "password": "tgDLzuLigMCkuEVqPndULQUQsrdntmYV",
+    "database": "railway",
 }
 
 # ============================
@@ -34,7 +35,7 @@ class DoctorScheduler:
     def __init__(self):
         self.engine = create_engine(
             f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}"
-            f"@{DB_CONFIG['host']}/{DB_CONFIG['database']}"
+            f"@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
         )
 
     # ============================
@@ -361,12 +362,41 @@ class DoctorScheduler:
             
             if available.empty:
                 # No underutilized doctors in this specialization
-                unmovable_appointments.append({
-                    "doctor": overloaded_doc['doctor_name'],
-                    "specialization": overloaded_doc['specialization'],
-                    "reason": "no_available_doctors",
-                    "message": f"No underutilized {overloaded_doc['specialization']} doctors available"
-                })
+                # Fetch this doctor's appointments to include their IDs
+                appointments_query = text("""
+                SELECT appointment_id, patient_id, appointment_time
+                FROM appointments
+                WHERE doctor_id = :doctor_id 
+                AND appointment_date = :today
+                AND status = 'Scheduled'
+                ORDER BY appointment_time
+                """)
+                
+                doctor_appointments = pd.read_sql(
+                    appointments_query, 
+                    self.engine, 
+                    params={
+                        "doctor_id": int(overloaded_doc['doctor_id']),
+                        "today": today
+                    }
+                )
+                
+                # Add each appointment individually with its ID
+                for _, appt in doctor_appointments.iterrows():
+                    appt_time = appt['appointment_time']
+                    if hasattr(appt_time, 'strftime'):
+                        appt_time_str = appt_time.strftime('%H:%M:%S')
+                    else:
+                        appt_time_str = str(appt_time)
+                    
+                    unmovable_appointments.append({
+                        "doctor": overloaded_doc['doctor_name'],
+                        "appointment_id": int(appt['appointment_id']),
+                        "patient_id": int(appt['patient_id']),
+                        "appointment_time": appt_time_str,
+                        "reason": "no_available_doctors",
+                        "message": f"No underutilized {overloaded_doc['specialization']} doctors available"
+                    })
                 continue
             
             # Get appointments to move
@@ -403,6 +433,7 @@ class DoctorScheduler:
                     unmovable_appointments.append({
                         "doctor": overloaded_doc['doctor_name'],
                         "appointment_id": int(appt['appointment_id']),
+                        "patient_id": int(appt['patient_id']),
                         "appointment_time": appt_time_str,
                         "reason": "all_doctors_busy",
                         "message": f"All {overloaded_doc['specialization']} doctors busy at {appt_time_str}"
@@ -496,6 +527,7 @@ class DoctorScheduler:
                     unmovable_appointments.append({
                         "doctor": overloaded_doc['doctor_name'],
                         "appointment_id": int(appt['appointment_id']),
+                        "patient_id": int(appt['patient_id']),
                         "appointment_time": appt_time_str,
                         "reason": "time_conflict",
                         "message": f"All {overloaded_doc['specialization']} doctors busy at {appt_time_str}"

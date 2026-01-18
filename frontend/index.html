@@ -946,13 +946,16 @@
             <div id="rescheduleResult"></div>
 
             <div style="display: flex; gap: 10px; margin-top: 25px;">
-                <button class="btn btn-success" onclick="confirmReschedule()" style="flex: 1;">
-                    <span>✅</span> Confirm Reschedule
-                </button>
-                <button class="btn" onclick="closeRescheduleModal()" style="background: var(--bg-hover); flex: 1;">
-                    Cancel
-                </button>
-            </div>
+    <button class="btn btn-success" onclick="confirmReschedule()" style="flex: 1;">
+        <span>✅</span> Confirm Reschedule
+    </button>
+    <button class="btn" onclick="deleteAppointment()" style="background: var(--danger); color: white; flex: 1;">
+        <span>🗑️</span> Delete
+    </button>
+    <button class="btn" onclick="closeRescheduleModal()" style="background: var(--bg-hover); flex: 1;">
+        Cancel
+    </button>
+</div>
         </div>
     </div>
 
@@ -1326,7 +1329,7 @@
                         <td>${a.doctor}</td>
                         <td>${dayName}<br/>${timeOnly}</td>
                         <td>${a.message}</td>
-                        <td><button class="btn btn-warning btn-small" onclick="handleSingleReschedule(${a.appointment_id})">Reschedule</button></td>
+                        <td><button class="btn btn-warning btn-small" onclick="handleSingleReschedule(${a.appointment_id}, '${a.doctor}', ${a.patient_id}, '${timeOnly}')">Reschedule</button></td>
                     </tr>
                     `;
                 }).join("");

@@ -23,15 +23,16 @@ CORS(app)
 # ==========================
 
 DB_CONFIG = {
-    "host": "localhost",
+    "host": "switchyard.proxy.rlwy.net",
+    "port": 34356,
     "user": "root",
-    "password": "Death_07",
-    "database": "hospital_workload"
+    "password": "tgDLzuLigMCkuEVqPndULQUQsrdntmYV",
+    "database": "railway"
 }
 
 engine = create_engine(
     f"mysql+pymysql://{DB_CONFIG['user']}:{DB_CONFIG['password']}"
-    f"@{DB_CONFIG['host']}/{DB_CONFIG['database']}"
+    f"@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
 )
 
 # ==========================

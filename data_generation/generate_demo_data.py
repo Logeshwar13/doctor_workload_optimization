@@ -11,10 +11,11 @@ import random
 
 # Database configuration
 DB_CONFIG = {
-    "host": "localhost",
+    "host": "switchyard.proxy.rlwy.net",
+    "port": 34356,
     "user": "root",
-    "password": "Death_07",
-    "database": "hospital_workload"
+    "password": "tgDLzuLigMCkuEVqPndULQUQsrdntmYV",
+    "database": "railway"
 }
 
 def get_connection():
