@@ -2,11 +2,11 @@
 # Use these credentials for all database connections
 
 DB_CONFIG = {
-    'host': 'switchyard.proxy.rlwy.net',
-    'port': 34356,
+    'host': 'localhost',
+    'port': 3306,
     'user': 'root',
-    'password': 'tgDLzuLigMCkuEVqPndULQUQsrdntmYV',
-    'database': 'railway'
+    'password': 'Death_07',
+    'database': 'hospital_workload'
 }
 
 # Internal Railway connection (use this if deploying ON Railway)

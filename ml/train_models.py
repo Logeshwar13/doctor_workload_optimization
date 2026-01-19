@@ -21,11 +21,11 @@ warnings.filterwarnings('ignore')
 
 # Database connection
 DB_CONFIG = {
-    'host': 'switchyard.proxy.rlwy.net',
-    'port': 34356,
+    'host': 'localhost',
+    'port': 3306,
     'user': 'root',
-    'password': 'tgDLzuLigMCkuEVqPndULQUQsrdntmYV',
-    'database': 'railway'
+    'password': 'Death_07',
+    'database': 'hospital_workload'
 }
 
 def load_data():

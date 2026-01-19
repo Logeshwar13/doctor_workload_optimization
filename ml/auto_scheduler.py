@@ -18,11 +18,11 @@ warnings.filterwarnings("ignore")
 # ============================
 
 DB_CONFIG = {
-    "host": "switchyard.proxy.rlwy.net",
-    "port": 34356,
+    "host": "localhost",
+    "port": 3306,
     "user": "root",
-    "password": "tgDLzuLigMCkuEVqPndULQUQsrdntmYV",
-    "database": "railway",
+    "password": "Death_07",
+    "database": "hospital_workload",
 }
 
 # ============================
@@ -788,3 +788,4 @@ if __name__ == "__main__":
         print(f"[{rec['type'].upper()}] {rec['message']}")
 
     print("\n✅ Scheduler ready for integration!")
+

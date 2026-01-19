@@ -11,23 +11,19 @@ from sqlalchemy import create_engine
 from datetime import datetime
 import joblib
 
-# ==========================
-# APP SETUP
-# ==========================
+
 
 app = Flask(__name__)
 CORS(app)
 
-# ==========================
-# DATABASE CONFIG
-# ==========================
+
 
 DB_CONFIG = {
-    "host": "switchyard.proxy.rlwy.net",
-    "port": 34356,
+    "host": "localhost",
+    "port": 3306,
     "user": "root",
-    "password": "tgDLzuLigMCkuEVqPndULQUQsrdntmYV",
-    "database": "railway"
+    "password": "Death_07",
+    "database": "hospital_workload"
 }
 
 engine = create_engine(
@@ -35,9 +31,6 @@ engine = create_engine(
     f"@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
 )
 
-# ==========================
-# IMPORT ML MODULES (REAL)
-# ==========================
 
 from ml.auto_scheduler import DoctorScheduler
 from ml.workload_predictor import (
@@ -49,9 +42,6 @@ from ml.workload_predictor import (
 
 scheduler = DoctorScheduler()
 
-# ==========================
-# DASHBOARD APIs
-# ==========================
 
 @app.route("/api/dashboard/summary")
 def dashboard_summary():
@@ -118,9 +108,7 @@ def doctor_workload():
     df = pd.read_sql(query, engine)
     return jsonify(df.to_dict("records"))
 
-# ==========================
-# ML PREDICTION APIs
-# ==========================
+
 
 @app.route("/api/predictions/weekly")
 def weekly_predictions():
@@ -136,17 +124,11 @@ def specialization_predictions():
 def peak_hours_predictions():
     return jsonify(identify_peak_periods())
 
-# ==========================
-# SMART RECOMMENDATIONS
-# ==========================
 
 @app.route("/api/recommendations")
 def recommendations():
     return jsonify(scheduler.get_scheduling_recommendations())
 
-# ==========================
-# AUTO SCHEDULING
-# ==========================
 
 @app.route("/api/schedule/appointment", methods=["POST"])
 def schedule_appointment():
@@ -162,9 +144,7 @@ def schedule_appointment():
 
     return jsonify(result)
 
-# ==========================
-# 30-DAY APPOINTMENTS VIEW
-# ==========================
+
 
 @app.route("/api/appointments/next-30-days")
 def appointments_next_30_days():
@@ -334,3 +314,4 @@ def health():
 if __name__ == "__main__":
     print("🚀 Flask API running on http://localhost:5000")
     app.run(debug=True)
+
